@@ -10,7 +10,7 @@ jobs:
     name: Export Dhaka 2099 APK (arm64)
     runs-on: ubuntu-latest
     container:
-      image: barichello/godot-ci:4.3
+      image: barichello/godot-ci:4.7.2
 
     steps:
       - name: Checkout project
