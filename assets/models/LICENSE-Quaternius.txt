@@ -1,0 +1,22 @@
+Quaternius - CC0 3D Asset Packs
+==================================
+
+Source : https://quaternius.com
+Mirror : https://github.com/beep2bleep/FreeAssetsByKenneyNLandQuaternius
+Author : Quaternius (https://quaternius.com)
+
+License: CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+To the extent possible under law, the author has waived all copyright and
+related or neighboring rights to these models. You may copy, modify, distribute
+and use them for any purpose, including commercial projects, without asking
+permission and without attribution.
+
+Included packs:
+  Characters (rakib.fbx, terrorist.fbx, don.fbx, eva.fbx) - Animated Men & Women Characters
+  buildings/   - Buildings Pack (Jan 2019) & Buildings Pack (Aug 2017)
+  streets/     - Modular Street Pack (Mar 2018)
+  vehicles/    - Realistic Car Pack (Nov 2018) & TrafficCone (Public Transport Pack)
+  weapons/     - Animated FPS Guns (Jun 2018): Rifle, P90, Shotgun, SniperRifle, Pistol
+  nature/      - Nature Pack Essentials vol.3 (Dec 2016): Tree1-4, Bush1-2, Rock1-2

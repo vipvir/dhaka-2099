@@ -1,0 +1,17 @@
+Noto Sans Bengali and Noto Sans
+===============================
+
+Files:
+  bengali.ttf  - Noto Sans Bengali (Regular)
+  latin.ttf    - Noto Sans (Regular)
+
+Copyright 2012-2024 Google Inc. / The Noto Project Authors.
+Source: https://github.com/notofonts / https://fonts.google.com/noto
+
+License: SIL Open Font License, Version 1.1
+https://openfontlicense.org/open-font-license-official-text/
+
+The fonts are licensed under the SIL Open Font License, Version 1.1. They may
+be used, studied, modified and redistributed freely as long as they are not
+sold by themselves. The fonts and derivatives, however, cannot be released
+under any other type of license.

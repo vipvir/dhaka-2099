@@ -1,0 +1,18 @@
+AmbientCG - CC0 1.0 Public Domain PBR Textures
+==============================================
+
+Source: https://ambientcg.com
+License: CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Included 1K-JPG PBR texture sets (Color, NormalGL, Roughness, Metalness, Emission):
+  facade_glass1  (Facade001)
+  facade_glass2  (Facade005)
+  facade_apt1    (Facade009)
+  facade_tower   (Facade012)
+  facade_apt2    (Facade022A)
+  facade_office  (Facade024A)
+  asphalt        (Asphalt012)
+  concrete       (Concrete034)
+  bricks         (Bricks075A)
+  sidewalk       (PavingStones130)
