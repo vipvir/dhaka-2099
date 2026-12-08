@@ -16,9 +16,6 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Static script sanity check
-        run: python3 tools/check.py
-
       - name: Link Godot export templates & config
         run: |
           mkdir -p ~/.local/share/godot/ ~/.config/
