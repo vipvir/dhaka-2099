@@ -275,13 +275,13 @@ func _physics_process(delta: float) -> void:
 	_head.rotation.x = _pitch
 
 	var input := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_forward", "move_back"))
-	if is_touch:
+	if is_touch and _touch_vector.length() > 0.01:
 		input = _touch_vector
 	var dir := (transform.basis * Vector3(input.x, 0, input.y))
 	if dir.length() > 1.0:
 		dir = dir.normalized()
 
-	var sprinting := Input.is_action_pressed("sprint") and not aiming and input.length() > 0.2
+	var sprinting := (Input.is_action_pressed("sprint") or (is_touch and input.length() > 0.82)) and not aiming and input.length() > 0.2
 	var speed := SPRINT if sprinting else (AIM_SPEED if aiming else WALK)
 	var target := dir * speed
 	var horiz := Vector3(velocity.x, 0, velocity.z)

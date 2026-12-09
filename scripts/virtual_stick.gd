@@ -1,6 +1,7 @@
 class_name VirtualStick
 extends Control
 ## On-screen movement stick. value is a normalised Vector2 (-1..1).
+## y = -1 means stick pushed UP (forward), y = +1 means DOWN (backward).
 
 signal changed(v: Vector2)
 
@@ -35,13 +36,16 @@ func _draw() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		_touch_index = event.index
-		if event.pressed:
+		var st := event as InputEventScreenTouch
+		if st.pressed and not active:
+			_touch_index = st.index
 			active = true
-			_update_from(event.position + get_global_rect().position)
-		else:
+			# _gui_input position is control-local -> add global rect origin
+			_update_from(get_global_rect().position + st.position)
+			accept_event()
+		elif not st.pressed and st.index == _touch_index:
 			_reset()
-		accept_event()
+			accept_event()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			active = true
@@ -54,17 +58,22 @@ func _gui_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if not active:
 		return
-	if event is InputEventScreenDrag and event.index == _touch_index:
-		_update_from(event.position + get_global_rect().position)
-	elif event is InputEventScreenTouch and not event.pressed and event.index == _touch_index:
-		_reset()
+	# _input screen touch/drag positions are ALREADY in canvas/viewport coordinates!
+	if event is InputEventScreenDrag:
+		var sd := event as InputEventScreenDrag
+		if sd.index == _touch_index:
+			_update_from(sd.position)
+	elif event is InputEventScreenTouch:
+		var st := event as InputEventScreenTouch
+		if not st.pressed and st.index == _touch_index:
+			_reset()
 	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) \
 			and DisplayServer.is_touchscreen_available() == false:
 		_update_from(get_global_mouse_position())
 
 
-func _update_from(global_pos: Vector2) -> void:
-	var d := global_pos - _center()
+func _update_from(canvas_pos: Vector2) -> void:
+	var d := canvas_pos - _center()
 	if d.length() > radius:
 		d = d.normalized() * radius
 	value = d / radius
